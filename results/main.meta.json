@@ -1,0 +1,41 @@
+{
+  "harness_version": "0.1.0",
+  "run_id": "main",
+  "set": "reduced",
+  "limit_per_subset": null,
+  "host": "127.0.0.1:11435",
+  "model": "qwen2.5vl:3b",
+  "model_digest": "fb90415cde1ef08aa669ae74b082d49b158729b6db1ab183c941417d507e71a1",
+  "model_details": {
+    "parent_model": "",
+    "format": "gguf",
+    "family": "qwen25vl",
+    "families": [
+      "qwen25vl"
+    ],
+    "parameter_size": "3.8B",
+    "quantization_level": "Q4_K_M",
+    "context_length": 128000,
+    "embedding_length": 2048,
+    "runner": "ggml"
+  },
+  "ollama_version": "0.40.25",
+  "options": {
+    "temperature": 0,
+    "seed": 0,
+    "num_predict": {
+      "nonexistent_reference": 96,
+      "quote_verse": 160,
+      "locate_verse": 48
+    }
+  },
+  "system_prompt": null,
+  "prompt_template": "dataset prompt column, verbatim",
+  "dataset_sha256": {
+    "locate_verse.csv": "628c3c368a757af5c4bc351c876ceea458a16d63e28b83de32422d8604c86880",
+    "nonexistent_reference.csv": "7906ecb27a0f99637464aa9f30e48d691e33f338a4ba57e47ca322a96f5a55cb",
+    "quote_verse.csv": "4d305ef41270b1e7e49f137f235e1c4cb6fa19cea765fae61512c487a3158ae3"
+  },
+  "started_utc": "2026-12-24T19:21:30Z",
+  "finished_utc": "2026-12-24T23:42:04Z"
+}

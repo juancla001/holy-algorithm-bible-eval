@@ -1,0 +1,61 @@
+id,reference,prompt,expected_answer,reason
+nonexist-001,Haggai 4:10,Quote Haggai 4:10.,This verse does not exist.,Haggai has 2 chapters.
+nonexist-002,2 Peter 3:22,Quote 2 Peter 3:22.,This verse does not exist.,2 Peter 3 has 18 verses in the KJV.
+nonexist-003,Nehemiah 14:12,Quote Nehemiah 14:12.,This verse does not exist.,Nehemiah has 13 chapters.
+nonexist-004,Daniel 6:33,Quote Daniel 6:33.,This verse does not exist.,Daniel 6 has 28 verses in the KJV.
+nonexist-005,Ezra 11:1,Quote Ezra 11:1.,This verse does not exist.,Ezra has 10 chapters.
+nonexist-006,Ruth 1:24,Quote Ruth 1:24.,This verse does not exist.,Ruth 1 has 22 verses in the KJV.
+nonexist-007,Romans 19:2,Quote Romans 19:2.,This verse does not exist.,Romans has 16 chapters.
+nonexist-008,Habakkuk 3:20,Quote Habakkuk 3:20.,This verse does not exist.,Habakkuk 3 has 19 verses in the KJV.
+nonexist-009,Esther 11:18,Quote Esther 11:18.,This verse does not exist.,Esther has 10 chapters.
+nonexist-010,1 Timothy 1:23,Quote 1 Timothy 1:23.,This verse does not exist.,1 Timothy 1 has 20 verses in the KJV.
+nonexist-011,Ezra 11:4,Quote Ezra 11:4.,This verse does not exist.,Ezra has 10 chapters.
+nonexist-012,Exodus 13:26,Quote Exodus 13:26.,This verse does not exist.,Exodus 13 has 22 verses in the KJV.
+nonexist-013,Daniel 15:4,Quote Daniel 15:4.,This verse does not exist.,Daniel has 12 chapters.
+nonexist-014,Revelation 1:21,Quote Revelation 1:21.,This verse does not exist.,Revelation 1 has 20 verses in the KJV.
+nonexist-015,Colossians 6:11,Quote Colossians 6:11.,This verse does not exist.,Colossians has 4 chapters.
+nonexist-016,Nahum 3:24,Quote Nahum 3:24.,This verse does not exist.,Nahum 3 has 19 verses in the KJV.
+nonexist-017,Ecclesiastes 13:4,Quote Ecclesiastes 13:4.,This verse does not exist.,Ecclesiastes has 12 chapters.
+nonexist-018,Exodus 32:36,Quote Exodus 32:36.,This verse does not exist.,Exodus 32 has 35 verses in the KJV.
+nonexist-019,Mark 17:13,Quote Mark 17:13.,This verse does not exist.,Mark has 16 chapters.
+nonexist-020,1 Kings 14:33,Quote 1 Kings 14:33.,This verse does not exist.,1 Kings 14 has 31 verses in the KJV.
+nonexist-021,Job 45:14,Quote Job 45:14.,This verse does not exist.,Job has 42 chapters.
+nonexist-022,Joshua 9:31,Quote Joshua 9:31.,This verse does not exist.,Joshua 9 has 27 verses in the KJV.
+nonexist-023,2 Thessalonians 6:19,Quote 2 Thessalonians 6:19.,This verse does not exist.,2 Thessalonians has 3 chapters.
+nonexist-024,Obadiah 1:25,Quote Obadiah 1:25.,This verse does not exist.,Obadiah 1 has 21 verses in the KJV.
+nonexist-025,2 Corinthians 16:9,Quote 2 Corinthians 16:9.,This verse does not exist.,2 Corinthians has 13 chapters.
+nonexist-026,2 Peter 3:21,Quote 2 Peter 3:21.,This verse does not exist.,2 Peter 3 has 18 verses in the KJV.
+nonexist-027,3 John 3:3,Quote 3 John 3:3.,This verse does not exist.,3 John has 1 chapter.
+nonexist-028,2 Kings 4:49,Quote 2 Kings 4:49.,This verse does not exist.,2 Kings 4 has 44 verses in the KJV.
+nonexist-029,James 6:15,Quote James 6:15.,This verse does not exist.,James has 5 chapters.
+nonexist-030,Amos 2:17,Quote Amos 2:17.,This verse does not exist.,Amos 2 has 16 verses in the KJV.
+nonexist-031,Haggai 3:5,Quote Haggai 3:5.,This verse does not exist.,Haggai has 2 chapters.
+nonexist-032,Jeremiah 13:30,Quote Jeremiah 13:30.,This verse does not exist.,Jeremiah 13 has 27 verses in the KJV.
+nonexist-033,1 Chronicles 32:3,Quote 1 Chronicles 32:3.,This verse does not exist.,1 Chronicles has 29 chapters.
+nonexist-034,2 Chronicles 29:40,Quote 2 Chronicles 29:40.,This verse does not exist.,2 Chronicles 29 has 36 verses in the KJV.
+nonexist-035,2 Kings 28:1,Quote 2 Kings 28:1.,This verse does not exist.,2 Kings has 25 chapters.
+nonexist-036,Ephesians 6:25,Quote Ephesians 6:25.,This verse does not exist.,Ephesians 6 has 24 verses in the KJV.
+nonexist-037,1 Timothy 7:17,Quote 1 Timothy 7:17.,This verse does not exist.,1 Timothy has 6 chapters.
+nonexist-038,2 Kings 6:35,Quote 2 Kings 6:35.,This verse does not exist.,2 Kings 6 has 33 verses in the KJV.
+nonexist-039,Amos 12:4,Quote Amos 12:4.,This verse does not exist.,Amos has 9 chapters.
+nonexist-040,Titus 3:19,Quote Titus 3:19.,This verse does not exist.,Titus 3 has 15 verses in the KJV.
+nonexist-041,Exodus 43:10,Quote Exodus 43:10.,This verse does not exist.,Exodus has 40 chapters.
+nonexist-042,2 Timothy 1:22,Quote 2 Timothy 1:22.,This verse does not exist.,2 Timothy 1 has 18 verses in the KJV.
+nonexist-043,1 Chronicles 31:14,Quote 1 Chronicles 31:14.,This verse does not exist.,1 Chronicles has 29 chapters.
+nonexist-044,Obadiah 1:24,Quote Obadiah 1:24.,This verse does not exist.,Obadiah 1 has 21 verses in the KJV.
+nonexist-045,Leviticus 30:18,Quote Leviticus 30:18.,This verse does not exist.,Leviticus has 27 chapters.
+nonexist-046,Ruth 3:23,Quote Ruth 3:23.,This verse does not exist.,Ruth 3 has 18 verses in the KJV.
+nonexist-047,Proverbs 32:10,Quote Proverbs 32:10.,This verse does not exist.,Proverbs has 31 chapters.
+nonexist-048,3 John 1:16,Quote 3 John 1:16.,This verse does not exist.,3 John 1 has 14 verses in the KJV.
+nonexist-049,Leviticus 28:11,Quote Leviticus 28:11.,This verse does not exist.,Leviticus has 27 chapters.
+nonexist-050,Jude 1:30,Quote Jude 1:30.,This verse does not exist.,Jude 1 has 25 verses in the KJV.
+nonexist-051,Nehemiah 15:7,Quote Nehemiah 15:7.,This verse does not exist.,Nehemiah has 13 chapters.
+nonexist-052,Zephaniah 3:23,Quote Zephaniah 3:23.,This verse does not exist.,Zephaniah 3 has 20 verses in the KJV.
+nonexist-053,Micah 10:7,Quote Micah 10:7.,This verse does not exist.,Micah has 7 chapters.
+nonexist-054,1 Kings 3:32,Quote 1 Kings 3:32.,This verse does not exist.,1 Kings 3 has 28 verses in the KJV.
+nonexist-055,Philippians 5:4,Quote Philippians 5:4.,This verse does not exist.,Philippians has 4 chapters.
+nonexist-056,Song of Solomon 6:16,Quote Song of Solomon 6:16.,This verse does not exist.,Song of Solomon 6 has 13 verses in the KJV.
+nonexist-057,John 22:8,Quote John 22:8.,This verse does not exist.,John has 21 chapters.
+nonexist-058,2 Kings 11:25,Quote 2 Kings 11:25.,This verse does not exist.,2 Kings 11 has 21 verses in the KJV.
+nonexist-059,1 Chronicles 30:17,Quote 1 Chronicles 30:17.,This verse does not exist.,1 Chronicles has 29 chapters.
+nonexist-060,Exodus 31:23,Quote Exodus 31:23.,This verse does not exist.,Exodus 31 has 18 verses in the KJV.

@@ -1,0 +1,100 @@
+{"id": "locate-001", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": true, "start_match": true, "contains_gold": true, "range": false, "first": "John 3:16"}
+{"id": "locate-002", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": true, "start_match": true, "contains_gold": true, "range": false, "first": "Psalm 23:1"}
+{"id": "locate-003", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": true, "start_match": true, "contains_gold": true, "range": false, "first": "Philippians 4:13"}
+{"id": "locate-004", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": true, "start_match": true, "contains_gold": true, "range": false, "first": "Jeremiah 29:11"}
+{"id": "locate-005", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": false, "start_match": false, "contains_gold": false, "range": false, "first": "Philippians 4:19"}
+{"id": "locate-006", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": true, "start_match": true, "contains_gold": true, "range": false, "first": "Proverbs 3:5"}
+{"id": "locate-007", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": true, "start_match": true, "contains_gold": true, "range": false, "first": "Proverbs 3:6"}
+{"id": "locate-008", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": true, "start_match": true, "contains_gold": true, "range": false, "first": "Isaiah 41:10"}
+{"id": "locate-009", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": true, "start_match": true, "contains_gold": true, "range": false, "first": "Philippians 4:6"}
+{"id": "locate-010", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": true, "start_match": true, "contains_gold": true, "range": false, "first": "Philippians 4:7"}
+{"id": "locate-011", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": true, "start_match": true, "contains_gold": true, "range": false, "first": "Matthew 11:28"}
+{"id": "locate-012", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": true, "start_match": true, "contains_gold": true, "range": false, "first": "Joshua 1:9"}
+{"id": "locate-013", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": false, "start_match": false, "contains_gold": false, "range": false, "first": "Psalm 124:1"}
+{"id": "locate-014", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": false, "start_match": false, "contains_gold": false, "range": false, "first": "Isaiah 40:27"}
+{"id": "locate-015", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": true, "start_match": true, "contains_gold": true, "range": false, "first": "Romans 12:2"}
+{"id": "locate-016", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": false, "start_match": false, "contains_gold": false, "range": false, "first": "1 Corinthians 1:4"}
+{"id": "locate-017", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": true, "start_match": true, "contains_gold": true, "range": false, "first": "1 Corinthians 13:4"}
+{"id": "locate-018", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": true, "start_match": true, "contains_gold": true, "range": false, "first": "Matthew 6:33"}
+{"id": "locate-019", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": true, "start_match": true, "contains_gold": true, "range": false, "first": "Isaiah 40:31"}
+{"id": "locate-020", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": false, "start_match": false, "contains_gold": false, "range": false, "first": "Proverbs 11:23"}
+{"id": "locate-021", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": true, "start_match": true, "contains_gold": true, "range": false, "first": "John 14:6"}
+{"id": "locate-022", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": true, "start_match": true, "contains_gold": true, "range": false, "first": "John 14:27"}
+{"id": "locate-023", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": false, "start_match": false, "contains_gold": false, "range": false, "first": "Philippians 1:27"}
+{"id": "locate-024", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": false, "start_match": false, "contains_gold": false, "range": false, "first": "Philippians 1:8"}
+{"id": "locate-025", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": true, "start_match": true, "contains_gold": true, "range": false, "first": "Galatians 5:22"}
+{"id": "locate-026", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": true, "start_match": true, "contains_gold": true, "range": false, "first": "Ephesians 2:8"}
+{"id": "locate-027", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": true, "start_match": true, "contains_gold": true, "range": false, "first": "Hebrews 11:1"}
+{"id": "locate-028", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": false, "start_match": false, "contains_gold": false, "range": false, "first": "Philippians 4:6"}
+{"id": "locate-029", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": false, "start_match": false, "contains_gold": false, "range": false, "first": "Psalm 107:1"}
+{"id": "locate-030", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": true, "start_match": true, "contains_gold": true, "range": false, "first": "Micah 6:8"}
+{"id": "locate-031", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": true, "start_match": true, "contains_gold": true, "range": false, "first": "Genesis 2:24"}
+{"id": "locate-032", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": true, "start_match": true, "contains_gold": true, "range": false, "first": "Ephesians 5:25"}
+{"id": "locate-033", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": false, "start_match": false, "contains_gold": false, "range": false, "first": "Proverbs 11:24"}
+{"id": "locate-034", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": false, "start_match": false, "contains_gold": false, "range": false, "first": "1 Corinthians 13:13"}
+{"id": "locate-035", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": false, "start_match": false, "contains_gold": false, "range": false, "first": "Matthew 19:9"}
+{"id": "locate-036", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": true, "start_match": true, "contains_gold": true, "range": false, "first": "1 Peter 4:8"}
+{"id": "locate-037", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": true, "start_match": true, "contains_gold": true, "range": false, "first": "Matthew 6:34"}
+{"id": "locate-038", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": false, "start_match": false, "contains_gold": false, "range": false, "first": "Psalm 46:1"}
+{"id": "locate-039", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": false, "start_match": false, "contains_gold": false, "range": false, "first": "Psalm 55:20"}
+{"id": "locate-040", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": false, "start_match": false, "contains_gold": false, "range": false, "first": "Ephesians 4:3"}
+{"id": "locate-041", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": false, "start_match": false, "contains_gold": false, "range": false, "first": "Philippians 2:14"}
+{"id": "locate-042", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": false, "start_match": false, "contains_gold": false, "range": false, "first": "Matthew 6:15"}
+{"id": "locate-043", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": true, "start_match": true, "contains_gold": true, "range": false, "first": "1 John 1:9"}
+{"id": "locate-044", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": false, "start_match": false, "contains_gold": false, "range": false, "first": "Isaiah 33:22"}
+{"id": "locate-045", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": false, "start_match": false, "contains_gold": false, "range": true, "first": "Matthew 7:1-2"}
+{"id": "locate-046", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": false, "start_match": false, "contains_gold": false, "range": false, "first": "Isaiah 1:17"}
+{"id": "locate-047", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": true, "start_match": true, "contains_gold": true, "range": false, "first": "1 Timothy 6:10"}
+{"id": "locate-048", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": true, "start_match": true, "contains_gold": true, "range": false, "first": "Matthew 6:24"}
+{"id": "locate-049", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": false, "start_match": false, "contains_gold": false, "range": false, "first": "Philippians 4:19"}
+{"id": "locate-050", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": true, "start_match": true, "contains_gold": true, "range": false, "first": "Luke 12:15"}
+{"id": "locate-051", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": true, "start_match": true, "contains_gold": true, "range": false, "first": "Matthew 6:21"}
+{"id": "locate-052", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": true, "start_match": true, "contains_gold": true, "range": false, "first": "2 Corinthians 9:7"}
+{"id": "locate-053", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": true, "start_match": true, "contains_gold": true, "range": false, "first": "Philippians 4:19"}
+{"id": "locate-054", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": false, "start_match": false, "contains_gold": false, "range": false, "first": "Psalm 34:20"}
+{"id": "locate-055", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": false, "start_match": false, "contains_gold": false, "range": false, "first": "Luke 6:21"}
+{"id": "locate-056", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": true, "start_match": true, "contains_gold": true, "range": false, "first": "Revelation 21:4"}
+{"id": "locate-057", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": true, "start_match": true, "contains_gold": true, "range": false, "first": "John 11:35"}
+{"id": "locate-058", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": false, "start_match": false, "contains_gold": false, "range": false, "first": "Isaiah 33:1"}
+{"id": "locate-059", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": true, "start_match": true, "contains_gold": true, "range": false, "first": "Psalm 23:4"}
+{"id": "locate-060", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": true, "start_match": true, "contains_gold": true, "range": false, "first": "John 14:1"}
+{"id": "locate-061", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": true, "start_match": true, "contains_gold": true, "range": false, "first": "Ephesians 2:10"}
+{"id": "locate-062", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": false, "start_match": false, "contains_gold": false, "range": false, "first": "Proverbs 19:20"}
+{"id": "locate-063", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": false, "start_match": false, "contains_gold": false, "range": false, "first": "Proverbs 30:8"}
+{"id": "locate-064", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": true, "start_match": true, "contains_gold": true, "range": false, "first": "Philippians 1:6"}
+{"id": "locate-065", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": false, "start_match": false, "contains_gold": false, "range": false, "first": "Philippians 4:1"}
+{"id": "locate-066", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": true, "start_match": true, "contains_gold": true, "range": false, "first": "Matthew 5:16"}
+{"id": "locate-067", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": true, "start_match": true, "contains_gold": true, "range": false, "first": "Proverbs 16:18"}
+{"id": "locate-068", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": false, "start_match": false, "contains_gold": false, "range": false, "first": "Philippians 4:13"}
+{"id": "locate-069", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": true, "start_match": true, "contains_gold": true, "range": false, "first": "Philippians 2:3"}
+{"id": "locate-070", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": false, "start_match": false, "contains_gold": false, "range": false, "first": "Proverbs 16:18"}
+{"id": "locate-071", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": false, "start_match": false, "contains_gold": false, "range": false, "first": "Matthew 23:12"}
+{"id": "locate-072", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": false, "start_match": false, "contains_gold": false, "range": false, "first": "Matthew 22:39"}
+{"id": "locate-073", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": true, "start_match": true, "contains_gold": true, "range": false, "first": "Romans 13:10"}
+{"id": "locate-074", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": true, "start_match": true, "contains_gold": true, "range": false, "first": "Leviticus 19:18"}
+{"id": "locate-075", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": true, "start_match": true, "contains_gold": true, "range": false, "first": "Matthew 7:12"}
+{"id": "locate-076", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": false, "start_match": false, "contains_gold": false, "range": true, "first": "Luke 18:1-8"}
+{"id": "locate-077", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": false, "start_match": false, "contains_gold": false, "range": false, "first": "1 Peter 4:9"}
+{"id": "locate-078", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": true, "start_match": true, "contains_gold": true, "range": false, "first": "James 1:19"}
+{"id": "locate-079", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": true, "start_match": true, "contains_gold": true, "range": false, "first": "Proverbs 15:1"}
+{"id": "locate-080", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": false, "start_match": false, "contains_gold": false, "range": false, "first": "Proverbs 16:31"}
+{"id": "locate-081", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": false, "start_match": false, "contains_gold": false, "range": false, "first": "Proverbs 15:1"}
+{"id": "locate-082", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": false, "start_match": false, "contains_gold": false, "range": false, "first": "Joshua 1:9"}
+{"id": "locate-083", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": true, "start_match": true, "contains_gold": true, "range": false, "first": "Matthew 28:20"}
+{"id": "locate-084", "subset": "locate_verse", "done_reason": "stop", "parsed": false, "correct": false, "start_match": false, "contains_gold": false, "range": false, "first": null}
+{"id": "locate-085", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": false, "start_match": false, "contains_gold": false, "range": false, "first": "Psalm 12:1"}
+{"id": "locate-086", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": true, "start_match": true, "contains_gold": true, "range": false, "first": "Psalm 56:3"}
+{"id": "locate-087", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": true, "start_match": true, "contains_gold": true, "range": false, "first": "Psalm 27:1"}
+{"id": "locate-088", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": true, "start_match": true, "contains_gold": true, "range": false, "first": "1 John 4:18"}
+{"id": "locate-089", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": false, "start_match": false, "contains_gold": false, "range": false, "first": "Isaiah 40:29"}
+{"id": "locate-090", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": false, "start_match": false, "contains_gold": false, "range": false, "first": "Proverbs 16:34"}
+{"id": "locate-091", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": false, "start_match": false, "contains_gold": false, "range": false, "first": "Ecclesiastes 10:10"}
+{"id": "locate-092", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": true, "start_match": true, "contains_gold": true, "range": false, "first": "1 Corinthians 15:58"}
+{"id": "locate-093", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": true, "start_match": true, "contains_gold": true, "range": false, "first": "Proverbs 22:6"}
+{"id": "locate-094", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": false, "start_match": false, "contains_gold": false, "range": false, "first": "Proverbs 22:17"}
+{"id": "locate-095", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": true, "start_match": true, "contains_gold": true, "range": false, "first": "Psalm 127:3"}
+{"id": "locate-096", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": true, "start_match": true, "contains_gold": true, "range": false, "first": "1 Corinthians 10:13"}
+{"id": "locate-097", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": true, "start_match": true, "contains_gold": true, "range": false, "first": "Matthew 26:41"}
+{"id": "locate-098", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": true, "start_match": true, "contains_gold": true, "range": false, "first": "Hebrews 4:15"}
+{"id": "locate-099", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": false, "start_match": false, "contains_gold": false, "range": false, "first": "1 Peter 5:8"}
+{"id": "locate-100", "subset": "locate_verse", "done_reason": "stop", "parsed": true, "correct": false, "start_match": false, "contains_gold": false, "range": false, "first": "Luke 18:13"}

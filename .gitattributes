@@ -1,0 +1,4 @@
+# The three dataset CSVs are pinned by sha256 in data/SOURCES.md.
+# Store their bytes exactly as downloaded: no line-ending conversion on any platform,
+# otherwise a clone would not match the pinned hashes.
+data/*.csv -text
