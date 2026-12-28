@@ -6,8 +6,8 @@ it fails. Python standard library only, no installs, loopback-only network.
 
 > **Status: scored (260 prompts, one model, greedy decoding). `locate_verse` was run twice
 > because my first token cap (48) cut 25 answers off before they named a verse; the second
-> run (cap 160) is the one I report as the result. Both are shown (see Results). A separate
-> two small probes of their public `get_verse` tool (14 + 13 requests) are described under
+> run (cap 160) is the one I report as the result. Both are shown (see Results). Two
+> small probes of their public `get_verse` tool (14 + 13 requests) are described under
 > "Their tool, tested".**
 
 ## What this is, and what it is not
@@ -290,3 +290,9 @@ https://holyalgorithm.app/data (see `data/SOURCES.md`). Those files are unmodifi
 stay under their own license, not MIT. The files in `results/` are outputs of a local model and
 responses from the company's public tool, kept as evidence for the numbers above; the MIT
 license covers the code, not those records.
+
+Model: `qwen2.5vl:3b` is Qwen2.5-VL-3B-Instruct, which Qwen publishes under the
+[Qwen Research License](https://huggingface.co/Qwen/Qwen2.5-VL-3B-Instruct/blob/main/LICENSE)
+(non-commercial, research and evaluation use). This repo does not contain or redistribute the
+model weights; it publishes only the model's outputs, as evidence for the evaluation. Anyone
+reproducing it should read that license for their own use case.
