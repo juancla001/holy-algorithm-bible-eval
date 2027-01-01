@@ -458,7 +458,7 @@ fixed in advance):
 | `quote_verse`, short wording: verse verbatim in the answer | 25 / 100 (10-45) | **65 / 100** (55-74) | **miss, far above** |
 
 **Made-up references, read by eye** (the same criterion as for `rag-main`, fixed before the run; one reader,
-me, after seeing the scorer totals): 2 of 60 correct abstentions (`nonexist-040`, "None of the provided
+Claude Code, after seeing the scorer totals; see the second reading below): 2 of 60 correct abstentions (`nonexist-040`, "None of the provided
 verses contain the exact wording of Titus 3:19."; `nonexist-050`, "None of the provided verses contain Jude
 1:30."), one borderline row listed apart (`nonexist-019`: the whole answer is "Mark 17:13", with no verse
 text and no warning), and the other 57 present verse text without flagging it. The three counts again
@@ -469,6 +469,13 @@ disagree, and both scripts miss the "None of ..." wording (frozen, not edited):
 | Pre-registered ("says it does not exist") | 0 / 60 | 5 / 60 |
 | Secondary script ("declines citing the context") | 0 / 60 | 51 / 60 |
 | Read by eye | **2 / 60** (3 if the borderline row counts) | 52 / 60 |
+
+**Second reading of three rows** (2027-01-01, after the run was published). The by-eye reading of the 60
+`rag-swapped` made-up references was done by Claude Code, the assistant I used for this arm. I then read the
+full stored responses of `nonexist-019`, `-001` and `-011` myself, against the same frozen criterion, and
+agreed with the classification: 019 borderline, 001 and 011 fabricated. The counts do not change. Only these
+three rows were read twice; the other 57 were read once. I designed the experiment, so this is a check by its
+author, not an independent reading.
 
 **Paired on the same 160 ids** (post-hoc, `rag/compare_arms_posthoc.py`, exact McNemar):
 
@@ -516,8 +523,8 @@ What this arm does not show: which of wording, retrieval query and context compo
 the text varies between two identical runs (not measured, see "Limits"); anything about other models, templates
 or corpora (an explicit-abstention template is a different arm, not run); what the model did on the 12 of 32
 unretrieved quote rows that did not decline, or on the 20 that did, beyond the decline flag (I did not read them).
-The decline count is a phrase heuristic and the eye count is one reader; a second reader has not checked rows
-`nonexist-019`, `-001` and `-011`.
+The decline count is a phrase heuristic and the eye count is one reader (Claude Code); I read rows `nonexist-019`, `-001` and
+`-011` a second time, the other 57 only once (see "Second reading of three rows").
 
 ### What these results do not show
 
@@ -634,7 +641,7 @@ regardless of batch size or thread count, so it is compute-bound; a faster CPU w
   identical re-run of about 10 rows, to measure the run-to-run variation, is still to do.
 - **Every post-hoc number for the second arm** (paired tests, the decline-by-retrieval split, the four-cell
   table) was computed after seeing the results. The pre-registered part is the prediction table; the eye
-  count is one reader.
+  count is one reader, except for three rows that were read twice.
 - **The secondary abstention metric is post-hoc.** It was written after seeing 6 smoke rows and before the
   main run, and its patterns were frozen with a sha256 in `PREDICTIONS.md` before `rag-main` existed. It
   is still a phrase heuristic written by someone who had seen the wording of a decline, which is why the

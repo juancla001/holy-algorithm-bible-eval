@@ -528,3 +528,12 @@ it pairs the 160 shared ids, is read-only and uses the frozen phrase scorer).** 
 - One 3B model, one template (the default one, which tells the model not to reference the context), one corpus. An
   explicit-abstention template is a different arm and was not run.
 - The decline count is a phrase heuristic; the eye count is one reader. A second reader has not checked rows 019, 001 and 011.
+
+## Note 2027-01-01 (afternoon): second reading of three rows
+
+The last limitation above is superseded. The by-eye reading of the 60 `rag-swapped` made-up references was done by
+Claude Code, the assistant I used for this arm. After the addendum was published I read the full stored responses of
+`nonexist-019`, `-001` and `-011` myself, against the frozen criterion, and agreed with the classification: 019
+borderline (the whole answer is "Mark 17:13", with no verse text and no warning), 001 and 011 fabricated. The counts
+do not change: 2/60 (3/60 if 019 is counted). Only these three rows were read twice; the other 57 were read once. I
+designed the experiment, so this is a check by its author, not an independent reading.
