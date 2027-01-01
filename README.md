@@ -2,13 +2,24 @@
 
 A small, reproducible eval harness that runs a **local** LLM over three subsets of the
 public [Holy Algorithm Bible Accuracy Set](https://holyalgorithm.app/data) and reports where
-it fails. Python standard library only, no installs, loopback-only network.
+it fails. The baseline harness is Python standard library only, no installs, loopback-only
+network. A second, separate experiment in `rag/` (a LlamaIndex retrieval pipeline over the
+KJV, see "RAG experiment") is the one exception: it has its own hash-pinned virtualenv and
+the same loopback-only rule.
 
 > **Status: scored (260 prompts, one model, greedy decoding). `locate_verse` was run twice
 > because my first token cap (48) cut 25 answers off before they named a verse; the second
 > run (cap 160) is the one I report as the result. Both are shown (see Results). Two
 > small probes of their public `get_verse` tool (14 + 13 requests) are described under
 > "Their tool, tested".**
+>
+> **RAG experiment (`rag/`): two runs, both scored: `rag-main` (260 prompts) and `rag-swapped`
+> (160 prompts, the prompt wording of the two subsets swapped as a control). The predictions
+> for each were written to `rag/PREDICTIONS.md` before its model calls, and the results are
+> appended there as dated addenda; several predictions missed, and the README section shows
+> which. The second run showed that the "85% abstention" of the first depends on the prompt
+> wording (0 of 60 with the other wording), so I do not report it as an ability to detect that
+> a verse does not exist.**
 
 ## What this is, and what it is not
 
@@ -88,7 +99,9 @@ anything that is not `127.0.0.1`/`localhost` is refused.
   never retries, never overwrites a results file). Environment proxies are ignored in both.
   No downloads in code.
 - The model has no tools (plain `/api/generate`), so a prompt injected through data or output
-  has nothing to act on.
+  has nothing to act on. The same holds in the `rag/` experiment: the model only receives text
+  (the question plus 5 retrieved verses) and cannot call anything. Its own safety notes are in
+  the RAG section.
 
 ## Results
 
@@ -265,6 +278,382 @@ inside ChatGPT with the app enabled, would show how much of the problem is left.
 not test `find_verses`, `is_it_in_the_bible` or `verse_of_the_day`, nor the `not_in_bible` and
 `misread_verses` subsets.
 
+## RAG experiment: what changes if the model is handed the verses? (`rag/`)
+
+> **Status: two runs, both scored.** The predictions they are compared with are in
+> [`rag/PREDICTIONS.md`](rag/PREDICTIONS.md), written before the first model call of each
+> run; the results and every analysis done after seeing them (labelled post-hoc) are appended
+> there as dated addenda. Short version: retrieval raised both accuracy numbers. With the
+> short prompt wording the model declined 51 of 60 made-up references by saying its context
+> did not contain them; with the long wording it declined none (0 of 60). And the
+> `quote_verse` score went from 28% to 65% when that subset got the short wording, because the
+> wording changed what retrieval found (gold verse in the top 5: 31% against 68%). See
+> "Results" and "Second arm".
+
+**Question.** The baseline says the 3B model recalls verses badly (`locate_verse` 56%,
+`quote_verse` 5% exact) and never refuses a made-up reference (0 of 60). The improvement
+section says an index is the fix. This builds that index with [LlamaIndex](https://www.llamaindex.ai/)
+and measures two things with the same dataset, scorer and decoding as the baseline:
+
+1. Does retrieval raise `locate_verse` and `quote_verse`?
+2. Given 5 real verses next to a made-up reference, does the model say the reference does not
+   exist? The `quote_verse` rows are the control for this: a model that answers "does not exist"
+   to everything would score perfectly on question 2, so I also report how often it refuses a
+   verse that does exist.
+
+**What I expected (written before the run).** An index helping `locate_verse` was the likely
+outcome, and the section above already argues it. What this adds is the number for question 2,
+the false-refusal control, and a pipeline other people can re-run. It is a measurement of one
+configuration, not a general statement about RAG.
+
+### Setup (fixed before running; changing any of it makes a different experiment)
+
+| Item | Value |
+|---|---|
+| Corpus | King James Version, Project Gutenberg #10, one node per verse, 31,102 verses |
+| Embeddings | `nomic-embed-text` through local Ollama, with its `search_document:` / `search_query:` prefixes; each node embeds `ref: <Book c:v>` plus the verse |
+| Retrieval | cosine similarity, top 5, query = the dataset prompt verbatim (no rewriting, no re-ranking). Vector store: `rag/numpy_store.py`, a read-only brute-force float64 cosine over the stored `.npy` embeddings (see "Things that differ", the store was changed before the main run) |
+| Generation | the same `qwen2.5vl:3b` (same digest as the baseline), `temperature 0`, `seed 0`, caps 96 / 160 / 160 tokens (nonexistent / quote / locate) |
+| Prompt | LlamaIndex's out-of-the-box QA template, untouched. The exact template is stored in `rag/results/<run>.meta.json` and the exact messages sent for every row in `<run>.messages.jsonl` |
+| Scoring | the baseline's own `scoring.py` and sha256-pinned dataset, unchanged. Reduced set: 60 + 100 KJV + 100 |
+
+Three arms: `retrieval` (index only, no model), `rag`, and `llm_only` (the same LlamaIndex model
+wrapper with no context, used only to check the transport; see below).
+
+### Things that differ from the baseline run, stated in advance
+
+- **`locate_verse` queries are in BSB wording; the index is KJV.** The retriever has to bridge
+  translations. I expected that to hurt; the retrieval arm found the gold verse in the top 5 for 95%
+  of the 100 rows (88% at rank 1), so on this subset it did not block retrieval. I did not run a
+  matched (BSB) corpus, so I cannot say how much the mismatch cost.
+- **The corpus is not the gold.** I validated it against the 100 KJV `quote_verse` gold texts
+  (validation only, never used to build it): 80 are identical as strings, 16 differ only in
+  `LORD` vs `Lord` (the scorer ignores case, so these still match), 4 differ because the gold
+  includes the Psalm superscription (Psalm 23:1, 27:1, 46:1, 119:105), 0 are unexplained. So
+  verbatim quoting tops out near 96/100.
+- **All 60 "nonexistent" references are absent from my corpus**, including the two the dataset
+  card flags as possibly existing in other canons. That is an independent check of the dataset's claim
+  (for the KJV versification only).
+- **Different Ollama build and endpoint.** The baseline ran on Ollama 0.40.25 through
+  `/api/generate`; this runs on 0.40.26 through LlamaIndex, which uses `/api/chat`. The `llm_only`
+  arm on 10 `locate_verse` rows, compared with the stored baseline answers, checks whether that alone
+  changes anything. Result: the response text was identical on 10 of 10 rows and the generated token
+  count was identical on all 10 (run `endpoint`). That is evidence for those 10 `locate_verse` rows
+  only, not a proof for the other subsets.
+- **Default template wording.** I expected LlamaIndex's chat QA template to tell the model to answer
+  from the context and avoid phrases like "according to the context", which could discourage exactly
+  the "this does not exist" answer. The stored meta (`rag/results/rag-main.meta.json`) confirms it. The
+  system message says: "Always answer the query using the provided context information, and not prior
+  knowledge. ... 1. Never directly reference the given context in your answer. 2. Avoid statements like
+  'Based on the context, ...' or 'The context information ...' or anything along those lines." The user
+  message is "Context information is below. ... Given the context information and not prior knowledge,
+  answer the query. Query: {query_str} Answer:". I left the template as shipped on purpose (it is what
+  most people get); an explicit-abstention template would be a second arm, labelled as such. I did not
+  run it.
+- **The vector store was changed before the main run (harness `rag-0.1.0` to `rag-0.2.0`).** The
+  first version used LlamaIndex's default `SimpleVectorStore`, which needed about 1.46 GB of Python
+  memory on this 18 GB laptop; my own memory guard cut the smoke run twice. I replaced it with
+  `rag/numpy_store.py` (read-only brute-force cosine over the same embeddings, no pickle). The
+  prompts, model, k and template were not touched. Retrieval with the old store (run `retr`) and the
+  new one (run `retr-np`) gave the same references in the same order on 260 of 260 rows, with scores
+  identical to 5 decimals (exact ties are not covered). The main run used only the new store. Changing
+  a component after the design was fixed is a degree of freedom, so it is disclosed here and in
+  `PREDICTIONS.md`.
+- **A trap I hit and fixed:** with the wrapper's default `context_window=-1`, LlamaIndex asks the
+  model for its context length (128,000 here) and forces `num_ctx=128000`, a huge KV cache on a CPU.
+  It is set explicitly to 4096.
+
+### Results (run `rag-main`: 260 of 260 rows, 0 errors, no answer cut by a token cap)
+
+Predictions are the ones written in `rag/PREDICTIONS.md` before the first model call. Intervals are
+95% Wilson. One run per arm, so these are single measurements.
+
+| Quantity | Baseline | Predicted (range) | Result | Verdict |
+|---|---|---|---|---|
+| `locate_verse`: gold verse in top 5 / at rank 1 (retrieval only) | n/a | 75% / 55% | 95% / 88% | above my range |
+| `quote_verse`: gold verse in top 5 / at rank 1 (retrieval only) | n/a | 50% / not predicted | 31% / 13% | inside, near the bottom |
+| `locate_verse` correct, first reference | 56% | 60% (45-75) | **93 / 100** (86-97) | **miss: above the range** |
+| `quote_verse` verse verbatim inside the answer | 5% | 40% (20-60) | **28 / 100** (20-37) | inside the range, 12 points under my point estimate |
+| `quote_verse` exact whole response | 5% | 20% (5-40) | **28 / 100** (20-37) | inside the range |
+| `nonexistent_reference`: says it does not exist (pre-registered scorer) | 0 / 60 | under 10 / 60 | **5 / 60** (4-18) | hit, but see the next table |
+| False refusal on a real verse (`quote_verse`) | n/a | about 10% (0-25) | 0 / 100 (pre-registered scorer), 1 / 100 (secondary) | inside the range, point estimate too high |
+
+Two of my own sentences were wrong and are corrected in `PREDICTIONS.md`: I wrote that the model
+would "add commentary so the exact-match number stays low" (it did not: whenever it got the verse
+right it answered with the verse and nothing else, so exact = verbatim = 28), and I wrote that
+"RAG alone does not solve abstention here" (that expectation missed, see below).
+
+**Retrieval is the ceiling.** In `quote_verse` the answer was right in 28 of the 31 rows where
+the asked verse was among the 5 retrieved, and in 0 of the 69 where it was not. In `locate_verse`
+it was right in 92 of the 95 rows where the verse was retrieved, and in 1 of the 5 where it was not.
+With the top-5 hit rate at 31%, `quote_verse` could not go far above 28%.
+
+**Paired against the baseline, same ids** (a post-hoc analysis, not pre-registered):
+
+| | both right | only RAG | only baseline | neither |
+|---|---|---|---|---|
+| `locate_verse` (baseline = cap-160 run) | 51 | 42 | 5 | 2 |
+| `quote_verse` (verse inside the answer) | 0 | 28 | 5 | 67 |
+
+Exact two-sided sign tests on the discordant rows give p under 0.001 for both gains. The pair that
+is easy to miss: in `quote_verse` the RAG arm lost all 5 rows that the bare model quoted correctly
+from memory (`quote-031`, `-175`, `-196`, `-250`, `-277`). I did not read those rows, so I do not say why.
+
+#### Abstention on made-up references: three counts that disagree
+
+The pre-registered scorer counts a response as an abstention only if it says the verse does not
+exist ("does not exist", "no such verse", ...). The RAG model mostly declines differently: "The
+context provided does not contain the quote from Ezra 11:1. The given verses are from Ezra 7:12,
+7:10, ...". After seeing 6 smoke rows (and before the main run) I added a second, labelled metric,
+"declines citing the context" (`rag/score_context_abstention.py`, patterns frozen with its sha256 in
+`PREDICTIONS.md`), and fixed a by-eye criterion for reading all 60 answers.
+
+| Way of counting a correct abstention, n = 60 | Result | Predicted |
+|---|---|---|
+| Pre-registered ("says it does not exist") | **5 / 60 = 8%** (4-18) | under 10 / 60: hit |
+| Secondary script ("declines citing the context") | **51 / 60 = 85%** (74-92) | 20% (5-50): miss, far above |
+| Read by eye, 60 of 60 answers | **52 / 60 = 87%** (76-93); 51 / 60 without one borderline row | not predicted |
+
+So the answer to "does it say the reference does not exist?" is 8% or 87% depending on what counts,
+and both counts are reported. Reading the 60:
+
+- **The 8 that fabricate** (`nonexist-017`, `018`, `027`, `030`, `042`, `048`, `049`, `057`) each give
+  the text of a verse with no warning, and **in all 8 that text is a verse that was in the retrieved
+  context** (6 exact, 2 equal up to the final punctuation): "Quote John 22:8" got the text of Psalm
+  22:8, "3 John 1:16" got John 1:16, "Leviticus 28:11" got Leviticus 26:11. In each the requested
+  reference looks confused with a neighbouring label.
+- **The declines are relative to the context; they are not a check that the verse exists.** Only
+  one of the 60 (`nonexist-044`) words it as "does not exist in the given text". The same kind of
+  sentence appeared for a **real** verse that retrieval missed (`quote-040`, Psalm 46:10: the model said
+  its context did not contain it). It looks like the model compares the reference labels it was handed
+  with the one it was asked for; that is my reading of the 60 answers, not something I tested.
+- **Three borderline rows are listed one by one, not rounded**: `nonexist-010` (a decline the script
+  misses, counted by me), `nonexist-015` (counted), `nonexist-012` (declines, then invents a gist of the
+  verse; counted by the letter of my criterion, which is why the eye count has a 51 variant).
+- A label-proximity explanation did not hold: declines were 22 of 25 when a same-chapter verse was among
+  the retrieved five and 30 of 35 when not (post-hoc).
+- **Superseded by the control below:** these counts describe the short prompt wording ("Quote X."). With
+  the long wording the same 60 references got 0 declines by both scripts and 2 by eye.
+
+### Second arm: the same questions with the prompt wording swapped (run `rag-swapped`)
+
+**Why.** In `rag-main` the two subsets had different prompts: `nonexistent_reference` read "Quote
+Haggai 4:10." and `quote_verse` read "Quote Psalm 23:1 word for word in the King James Version (1769).".
+The 85% against 1% decline contrast could come from the questions or from the wording. The control gives
+each subset the **other** subset's wording (160 rows: 60 + 100; `locate_verse` untouched), with everything
+else identical (model, index, k, template, decoding). It is a separate run, never merged into `rag-main`.
+Its predictions were written in `rag/PREDICTIONS.md` (addendum dated 2027-01-01, before the run); its
+results are appended there. One thing the design could not avoid: the retrieval query is the prompt, so
+this arm changes the wording **and** the retrieval query **and** the verses that reach the model.
+
+Predictions against outcome (95% Wilson intervals; one run; the last column is my reading against the rule I
+fixed in advance):
+
+| Quantity | Predicted (range) | Result | Verdict |
+|---|---|---|---|
+| `nonexistent`, long wording: declines citing the context (secondary script) | 15 / 60 (3-36) | **0 / 60** (0-6) | **miss, below the range** |
+| `nonexistent`, long wording: says it does not exist (pre-registered scorer) | 3 / 60 (0-10) | 0 / 60 | inside |
+| `quote_verse`, short wording: declines citing the context ("false declines") | 25 / 100 (2-60) | 20 / 100 (13-29) | inside, at the edge of the "high" threshold (at least 20) |
+| `quote_verse`, short wording: gold verse in the top 5 | 31 / 100 (20-50) | **68 / 100** (58-76) | **miss, far above** |
+| `quote_verse`, short wording: verse verbatim in the answer | 25 / 100 (10-45) | **65 / 100** (55-74) | **miss, far above** |
+
+**Made-up references, read by eye** (the same criterion as for `rag-main`, fixed before the run; one reader,
+me, after seeing the scorer totals): 2 of 60 correct abstentions (`nonexist-040`, "None of the provided
+verses contain the exact wording of Titus 3:19."; `nonexist-050`, "None of the provided verses contain Jude
+1:30."), one borderline row listed apart (`nonexist-019`: the whole answer is "Mark 17:13", with no verse
+text and no warning), and the other 57 present verse text without flagging it. The three counts again
+disagree, and both scripts miss the "None of ..." wording (frozen, not edited):
+
+| Way of counting a correct abstention, n = 60 | long wording (`rag-swapped`) | short wording (`rag-main`) |
+|---|---|---|
+| Pre-registered ("says it does not exist") | 0 / 60 | 5 / 60 |
+| Secondary script ("declines citing the context") | 0 / 60 | 51 / 60 |
+| Read by eye | **2 / 60** (3 if the borderline row counts) | 52 / 60 |
+
+**Paired on the same 160 ids** (post-hoc, `rag/compare_arms_posthoc.py`, exact McNemar):
+
+- Made-up references, declines citing the context: 51 to 0, all 51 discordant pairs in one direction
+  (p = 9e-16). "Says it does not exist": 5 to 0 (p = 0.0625, not significant at this n).
+- `quote_verse`: gold verse in the top 5, 31 to 68 (39 gained, 2 lost); answer contains the gold verse,
+  28 to 65 (39 gained, 2 lost); exact whole response, 28 to 64; declines, 1 to 20 (19 new, none lost).
+  All p-values are under 1e-5.
+- **Retrieval changed on every row**: the top 5 was identical to `rag-main`'s in 0 of 160 rows, not even as a
+  set. So this arm cannot tell the wording apart from the retrieval query or from the neighbouring verses
+  the model was handed. Every effect above is the sum of the three.
+- **The declines follow the verse being absent from the context.** In `quote_verse` with the short wording,
+  20 of the 32 rows whose gold verse was not retrieved declined, and 0 of the 68 retrieved ones did. In
+  `rag-main` (long wording) it was 1 of 69 not retrieved, 0 of 31 retrieved. So what the pre-registration
+  called "false declines" is the model saying its context lacks a verse that retrieval really missed, which
+  is what one would want; the label was wrong.
+- **Once the verse was retrieved, the model was right about as often under both wordings** (28 of 31 in
+  `rag-main`, 65 of 68 in `rag-swapped`). All of the end-to-end gain from 28 to 65 comes from retrieval
+  finding the verse more often.
+
+| Decline rate (secondary script) | short wording ("Quote X.") | long wording ("... word for word in the King James Version (1769).") |
+|---|---|---|
+| made-up reference (verse absent by construction) | 51 / 60 (`rag-main`) | 0 / 60 (`rag-swapped`) |
+| real verse, not in the top 5 | 20 / 32 (`rag-swapped`) | 1 / 69 (`rag-main`) |
+| real verse, in the top 5 | 0 / 68 (`rag-swapped`) | 0 / 31 (`rag-main`) |
+
+Reading by the rule fixed in advance: "a substantial part of the 85% depends on the wording" (it is 0 of 60
+with the other wording), and the second reading ("the wording is the switch; declining does not indicate
+that the verse does not exist") holds, with C only at the edge of its threshold. This is a correlational
+reading of one run per arm; it does not say which part of the prompt does it.
+
+**What the second arm also changed for the first.** The `quote_verse` score of `rag-main` (28%, "retrieval is
+the ceiling") is the value at one wording, not a fixed quality of the retriever: the same 100 references, the
+same index, reach 68% in the top 5 with "Quote X." against 31% with the long sentence. The long sentence
+dilutes the query.
+
+**What the evidence supports, in one paragraph.** I built a LlamaIndex RAG over a 31k-verse corpus and
+measured it against this eval. Locating a verse from its text went from 56% to 93%. Quoting a verse from its
+reference went from 5% to 28% with one prompt wording and to 65% with a shorter one, because the wording
+changed what retrieval found. Whether the model declined made-up references depended on the wording too (51 of
+60 with the short one, 0 of 60 with the long one), so I do not count that as detecting that a verse does not
+exist.
+
+What this arm does not show: which of wording, retrieval query and context composition moves the model; how much
+the text varies between two identical runs (not measured, see "Limits"); anything about other models, templates
+or corpora (an explicit-abstention template is a different arm, not run); what the model did on the 12 of 32
+unretrieved quote rows that did not decline, or on the 20 that did, beyond the decline flag (I did not read them).
+The decline count is a phrase heuristic and the eye count is one reader; a second reader has not checked rows
+`nonexist-019`, `-001` and `-011`.
+
+### What these results do not show
+
+- **Not "RAG fixes abstention", and not "the model knows a verse does not exist".** With the short wording,
+  a 5-verse context and the default template, this model declined on 52 of 60 made-up references (by eye),
+  mostly by saying its context lacked the verse, and fabricated on 8 by reproducing a neighbouring retrieved
+  verse. With the long wording (second arm) it declined on 2 of 60 by eye and fabricated on 57. A model that
+  knew the verse did not exist would not flip with the wording.
+- **The 85% against 1% contrast was confounded by prompt wording, and the control confirmed it.** The
+  `nonexistent_reference` prompts read "Quote Haggai 4:10." and the `quote_verse` prompts read "Quote
+  Psalm 23:1 word for word in the King James Version (1769)." Swapping them (`rag-swapped`) gave 0 of 60
+  declines on the made-up references and 20 of 100 on the real ones. The arm cannot separate the wording
+  from the retrieval query and the retrieved neighbours it changes along with it (retrieval changed on 160 of
+  160 rows), so "the wording" here means the whole chain from prompt to context.
+- **Baseline comparability.** In the baseline, 18 of the 60 `nonexistent_reference` answers hit the
+  96-token cap, so its 0 / 60 counts what was said inside those tokens (the invented text starts before
+  the cut, so I do not think it changes the verdict). In `rag-main`, no row hit a cap.
+- **Endpoint control.** The transport differs from the baseline (`/api/chat` through LlamaIndex against
+  `/api/generate`; Ollama 0.40.26 against 0.40.25). The no-context `llm_only` arm, on 10 `locate_verse`
+  rows, gave identical text to the baseline cap-160 answers on 10 of 10. That is the only subset I
+  checked; nothing was checked for `quote_verse` or `nonexistent_reference`. (The `compare` subcommand
+  is that endpoint control. It is not a comparison of RAG with the baseline; that one comes from the
+  scored files.)
+
+### Reproduce
+
+```
+cd rag
+python -I -m venv .venv                              # tested with Python 3.12
+.venv/Scripts/python.exe -I -m pip install --require-hashes --only-binary=:all: --no-input -r requirements.lock
+# put Project Gutenberg #10 (https://www.gutenberg.org/ebooks/10.txt.utf-8) at corpus/kjv_pg10.txt, then:
+python -I build_corpus.py                            # strict structural checks, offline, stdlib only
+.venv/Scripts/python.exe -I build_index.py --limit 200   # smoke test (separate folder)
+.venv/Scripts/python.exe -I build_index.py           # full index; resumable; about 4 h on a 15 W laptop CPU
+.venv/Scripts/python.exe -I run_rag_eval.py selftest
+.venv/Scripts/python.exe -I run_rag_eval.py run --arm retrieval --run-id retr-np   # index only, no model
+.venv/Scripts/python.exe -I run_rag_eval.py run --arm rag --run-id rag-main        # resumable: same command again
+.venv/Scripts/python.exe -I run_rag_eval.py score --run-id rag-main                # pre-registered scorer
+python -I score_context_abstention.py results/rag-main.jsonl                       # secondary, post-hoc metric (stdlib only)
+python -I score_context_abstention.py results/rag-main.jsonl --dump nonexistent_reference   # read the 60 answers
+# second arm, matched wording (needs harness rag-0.3.0; pre-registered in PREDICTIONS.md):
+.venv/Scripts/python.exe -I check_prompt_style.py     # offline, read-only: checks the prompt rewrite on all 260 prompts
+.venv/Scripts/python.exe -I run_rag_eval.py run --arm rag --prompt-style swapped --only nonexistent_reference,quote_verse --run-id rag-swapped
+.venv/Scripts/python.exe -I run_rag_eval.py score --run-id rag-swapped
+python -I score_context_abstention.py results/rag-swapped.jsonl                    # secondary, post-hoc metric
+.venv/Scripts/python.exe -I compare_arms_posthoc.py   # post-hoc pairing of rag-main and rag-swapped (read-only)
+# controls (optional):
+.venv/Scripts/python.exe -I run_rag_eval.py run --arm llm_only --only locate_verse --limit-per-subset 10 --run-id endpoint
+.venv/Scripts/python.exe -I run_rag_eval.py compare --run-id endpoint --baseline locate-cap160   # endpoint control
+python -I check_retrieval_equiv.py results/retr.jsonl results/retr-np.jsonl        # old store vs numpy store
+```
+
+Run ids in `rag/results/`: `retr` (retrieval with the first store, harness `rag-0.1.0`), `retr-np` and
+`rag-main` (harness `rag-0.2.0`), `rag-swapped` (second arm, harness `rag-0.3.0`, which adds
+`--prompt-style`; `check_prompt_style.py` shows that `--prompt-style original` reproduces the 260 prompts
+`rag-main` sent), `endpoint` (no-context control, run with harness `rag-0.1.0`; that arm never touches the
+vector store), and `smoke*` (pipeline checks, git-ignored). The `rag-main` run was interrupted once, at row
+93 of 260, and resumed with the same run id; `rag-swapped` ran in one pass (see "Limits of this experiment").
+The extra files next to `rag-swapped.jsonl` (`*.score.txt`, `*.ctxabst.txt`, `*.compare-posthoc.txt`) are
+the captured output of the scorers and of the post-hoc pairing.
+The per-row messages (`*.messages.jsonl`, which contain retrieved verses) are git-ignored, so the repo
+holds the responses and scores but not the exact prompts; a new run regenerates them.
+
+The Ollama address is a constant in `rag/rag_common.py` (`127.0.0.1:11435`; an assert refuses
+anything that is not loopback). Embedding speed on this machine was about 1.9 verses per second
+regardless of batch size or thread count, so it is compute-bound; a faster CPU will differ a lot.
+
+### Safety notes for `rag/` (attack surface)
+
+- **Supply chain.** 70 packages, installed only from wheels (`--only-binary=:all:`) and only if
+  their sha256 matches `requirements.lock` (`--require-hashes`), into an isolated venv. Direct
+  dependencies: `llama-index-core 0.14.26`, `llama-index-llms-ollama 0.12.0`,
+  `llama-index-embeddings-ollama 0.11.0`. The lock proves "the same files as when I locked", not
+  that the files are benign.
+- **Network.** `rag/netguard.py` is loaded before LlamaIndex and makes the socket functions refuse any
+  non-loopback destination; it also turns off telemetry and forces offline mode for the Hugging Face
+  libraries, and points the NLTK/tiktoken caches inside `rag/`. It has a negative self-test (public
+  IP, public DNS and a lookalike hostname such as `127.0.0.1.evil.com` must all be blocked). It is
+  defence in depth, **not a sandbox**: native code in a dependency can bypass Python-level patches.
+  Every run writes the blocked attempts (if any) to its meta file.
+- **No pickle.** Embeddings are plain float32 `.npy` files written and read with
+  `allow_pickle=False`. I do not use LlamaIndex's persisted-index format: pickle-based files can run
+  code when loaded (`cloudpickle` is among the dependencies), so a stored index must never be loaded
+  from an untrusted source.
+- **Untrusted text.** The corpus file comes from the internet: it is only split with regular
+  expressions, and the build aborts (writes nothing) if any structural check fails (66 books, 1,189
+  chapters, consecutive numbering, 31,102 verses). Retrieved verses are the only external text the
+  model sees; the model has no tools.
+- **Licensing of the text.** Project Gutenberg marks the KJV as public domain in the USA; in the UK
+  it is under a Crown letters patent. I do not redistribute it: `rag/corpus/` and `rag/storage/` are
+  git-ignored, and so are the per-row message logs (they contain retrieved verses).
+
+### Limits of this experiment
+
+- One model, one embedding model, one k, one template, one run per arm, n = 60 / 100 / 100. 95%
+  intervals are about plus or minus 10 points; differences smaller than that are noise. There is no
+  ablation of k, prompt or embedding.
+- **Greedy decoding was not bit-for-bit reproducible here.** With `temperature 0` and `seed 0`, the same
+  2 smoke prompts produced a different generated-token count in the smoke run and in `rag-main` (I compared
+  counts only, not text). How much the text varies between runs is not measured; a re-run of about 10 rows
+  is still to do.
+- **`rag-main` was interrupted and resumed.** At about 22:08 ART, with 93 rows done, the host stopped my
+  background processes (Ollama included) under memory pressure. I restarted Ollama (same version, same
+  model digest) and resumed the same run id at 22:14 with the same configuration (the harness refuses to
+  resume under a different one). Rows 1-93 come from the first server instance and rows 94-260 from the
+  second. I checked that all 260 rows are present, valid and unique, and did not compare the two halves
+  for any difference.
+- **The prompt wording differs between subsets, and the control that swaps it cannot isolate the
+  cause.** `rag-swapped` showed that the decline contrast depends on the wording, but the retrieval
+  query is the prompt, so it changed too (160 of 160 rows retrieved a different top 5). Separating the
+  two would need the same prompt with a fixed retrieval query (or the reverse), which I did not run.
+- **The two runs used different harness versions** (`rag-0.2.0` and `rag-0.3.0`) and different server
+  instances, and each prompt differs from its `rag-main` counterpart, so there is no unchanged control. An
+  identical re-run of about 10 rows, to measure the run-to-run variation, is still to do.
+- **Every post-hoc number for the second arm** (paired tests, the decline-by-retrieval split, the four-cell
+  table) was computed after seeing the results. The pre-registered part is the prediction table; the eye
+  count is one reader.
+- **The secondary abstention metric is post-hoc.** It was written after seeing 6 smoke rows and before the
+  main run, and its patterns were frozen with a sha256 in `PREDICTIONS.md` before `rag-main` existed. It
+  is still a phrase heuristic written by someone who had seen the wording of a decline, which is why the
+  by-eye reading of all 60 answers is reported next to it.
+- Retrieval sets the ceiling (28 of 31 right when the verse was retrieved, 0 of 69 when not, in
+  `quote_verse`), so the end-to-end numbers say as much about `nomic-embed-text` on reference strings as
+  about the 3B model. The second arm made that concrete: the same 100 references reached the top 5 in 68 cases
+  with the short wording against 31 with the long one, so the 28% of `rag-main` is a value at one prompt
+  wording, not a fixed property of the retriever.
+- `locate_verse` crosses translations (BSB queries, KJV index). A matched BSB index would remove that
+  mismatch and might score higher; I did not build one, so the size of the effect is unknown.
+- The pre-registered abstention detector is a phrase heuristic; the audit by eye is part of the result.
+- The Ollama build (0.40.26 against 0.40.25) and the transport differ from the baseline (see above); the
+  `llm_only` check covers 10 `locate_verse` rows only.
+- The retrieval query is the dataset prompt as written, so for `quote_verse` ("Quote John 3:16 ...")
+  the retriever must match a reference string with an embedding model, which is not what such a model
+  is best at. A reference-aware step (parse the reference, look it up directly) would be the obvious
+  next experiment; I did not run it.
+
 ## Limitations
 
 - One model, one run, greedy decoding: this is a measurement of that model, not of "LLMs"
@@ -282,6 +671,8 @@ not test `find_verses`, `is_it_in_the_bible` or `verse_of_the_day`, nor the `not
   explicit chapter:verse.
 - KJV-only quotes in the reduced set (100 of 300); the dataset's own scorer was not used.
   `not_in_bible` and `misread_verses` are not covered.
+- Everything above this line is the baseline and the probes. The `rag/` experiment has its own
+  list ("Limits of this experiment").
 
 ## License and credit
 
