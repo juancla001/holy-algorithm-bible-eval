@@ -1,3 +1,14 @@
 __pycache__/
 *.pyc
 results/*.tmp
+rag/.venv/
+rag/storage/
+rag/corpus/
+rag/.cache/
+rag/results/*.messages.jsonl
+rag/results/smoke*
+# local-only: pip dry-run report (third-party maintainer emails, redundant with requirements.lock),
+# progress logs (local paths) and ad-hoc text dumps
+rag/deps-dryrun.json
+rag/results/*.log
+rag/results/*.dump-*.txt

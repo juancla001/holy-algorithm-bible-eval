@@ -2,3 +2,8 @@
 # Store their bytes exactly as downloaded: no line-ending conversion on any platform,
 # otherwise a clone would not match the pinned hashes.
 data/*.csv -text
+
+# The scripts, the pre-registration and the results under rag/ are pinned by sha256 in
+# rag/PREDICTIONS.md. Same reason as above: no line-ending conversion on any platform,
+# otherwise a Windows clone (core.autocrlf=true) would not match the cited hashes.
+rag/** -text
