@@ -290,6 +290,12 @@ not test `find_verses`, `is_it_in_the_bible` or `verse_of_the_day`, nor the `not
 > wording changed what retrieval found (gold verse in the top 5: 31% against 68%). See
 > "Results" and "Second arm".
 
+**How it was made.** I built this experiment together with Claude Code (Anthropic's coding
+assistant). Claude Code proposed the options, wrote the scripts and most of the text, and read
+the answers by eye. I chose the design (corpus, embeddings, which arms to run), approved each
+run before it started, and read three of the answers myself. Everything stated here can be
+checked against the files in this repo.
+
 **Question.** The baseline says the 3B model recalls verses badly (`locate_verse` 56%,
 `quote_verse` 5% exact) and never refuses a made-up reference (0 of 60). The improvement
 section says an index is the fix. This builds that index with [LlamaIndex](https://www.llamaindex.ai/)
@@ -471,10 +477,10 @@ disagree, and both scripts miss the "None of ..." wording (frozen, not edited):
 | Read by eye | **2 / 60** (3 if the borderline row counts) | 52 / 60 |
 
 **Second reading of three rows** (2027-01-01, after the run was published). The by-eye reading of the 60
-`rag-swapped` made-up references was done by Claude Code, the assistant I used for this arm. I then read the
+`rag-swapped` made-up references was done by Claude Code, the assistant I built this arm with. I then read the
 full stored responses of `nonexist-019`, `-001` and `-011` myself, against the same frozen criterion, and
 agreed with the classification: 019 borderline, 001 and 011 fabricated. The counts do not change. Only these
-three rows were read twice; the other 57 were read once. I designed the experiment, so this is a check by its
+three rows were read twice; the other 57 were read once. I chose the design of the experiment, so this is a check by its
 author, not an independent reading.
 
 **Paired on the same 160 ids** (post-hoc, `rag/compare_arms_posthoc.py`, exact McNemar):

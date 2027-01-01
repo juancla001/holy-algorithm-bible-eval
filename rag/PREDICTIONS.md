@@ -532,8 +532,8 @@ it pairs the 160 shared ids, is read-only and uses the frozen phrase scorer).** 
 ## Note 2027-01-01 (afternoon): second reading of three rows
 
 The last limitation above is superseded. The by-eye reading of the 60 `rag-swapped` made-up references was done by
-Claude Code, the assistant I used for this arm. After the addendum was published I read the full stored responses of
+Claude Code, the assistant I built this arm with. After the addendum was published I read the full stored responses of
 `nonexist-019`, `-001` and `-011` myself, against the frozen criterion, and agreed with the classification: 019
 borderline (the whole answer is "Mark 17:13", with no verse text and no warning), 001 and 011 fabricated. The counts
 do not change: 2/60 (3/60 if 019 is counted). Only these three rows were read twice; the other 57 were read once. I
-designed the experiment, so this is a check by its author, not an independent reading.
+chose the design of the experiment, so this is a check by its author, not an independent reading.
