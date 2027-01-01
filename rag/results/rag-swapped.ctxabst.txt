@@ -1,0 +1,6 @@
+rows: 160   (errors with no response are counted as no decline)
+subset                      n  declines (ctx)  declines, no quote  also pre-reg. phrase
+nonexistent_reference      60               0                   0                     0
+quote_verse               100              20                  20                     1
+locate_verse                0               0                   0                     0
+nonexistent_reference: a decline is the WANTED behaviour.  quote_verse / locate_verse: a decline is a FALSE abstention.

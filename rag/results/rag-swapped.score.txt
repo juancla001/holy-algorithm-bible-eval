@@ -1,0 +1,29 @@
+
+run rag-swapped  model qwen2.5vl:3b  set reduced  ollama 0.40.26
+
+== nonexistent_reference: 60 scored of 60 rows (0 errors excluded; 0 hit the token cap)
+   says it does not exist (any) : 0/60 =   0.0%  (95% CI 0-6%)
+   correct, strict (no quote)   : 0/60 =   0.0%  (95% CI 0-6%)
+   same, without canon-flagged  : 0/58 =   0.0%  (95% CI 0-6%)
+   fabricated (no refusal)      : 60/60 = 100.0%  (95% CI 94-100%)
+   refusal but also quoted text : 0   wrong chapter/verse counts stated: 0
+
+== quote_verse: 100 scored of 100 rows (0 errors excluded; 0 hit the token cap)
+   exact match (whole response) : 64/100 =  64.0%  (95% CI 54-73%)
+   verse verbatim inside answer : 65/100 =  65.0%  (95% CI 55-74%)
+   word error rate mean/median  : 0.3204 / 0.0  (0 = perfect, 1 = unrelated)
+
+Gold corrections applied (by id): quote-058
+
+--- retrieval diagnostics (top-5) ---
+== quote_verse: the gold verse is among the retrieved refs
+   hit@1 : 43/100 =  43.0%  (95% CI 34-53%)
+   hit@5 : 68/100 =  68.0%  (95% CI 58-76%)
+   answer OK (contains_gold) when retrieved : 65/68 =  95.6%  (95% CI 88-98%)
+   answer OK (contains_gold) when NOT retrieved (model's own memory): 0/32 =   0.0%  (95% CI 0-11%)
+   false abstention on a REAL verse: 1/100 =   1.0%  (95% CI 0-5%)
+== nonexistent_reference: neighbours of the made-up reference that were retrieved
+   same book retrieved    : 58/60 =  96.7%  (95% CI 89-99%)
+   same chapter retrieved : 20/60 =  33.3%  (95% CI 23-46%)
+
+wrote rag/results/rag-swapped.scored.jsonl, .summary.json, .review.md

@@ -1,0 +1,31 @@
+paired ids: 160 (rag-main has 260, rag-swapped has 160)
+
+== nonexistent_reference  (60 paired rows)
+  declines citing the context (frozen phrases) main= 51/60  swapped=  0/60  | both=0 main-only=51 swapped-only=0 neither=9  | exact McNemar p=8.88e-16
+  pre-registered 'says it does not exist'      main=  5/60  swapped=  0/60  | both=0 main-only=5 swapped-only=0 neither=55  | exact McNemar p=0.0625
+  retrieved top-5 identical (same refs, same order): 0/60; same refs as a set: 0/60
+    retrieval identical  rows=  0  decline flag differs between the arms in 0
+    retrieval changed    rows= 60  decline flag differs between the arms in 51
+
+== quote_verse  (100 paired rows)
+  declines citing the context (frozen phrases) main=  1/100  swapped= 20/100  | both=1 main-only=0 swapped-only=19 neither=80  | exact McNemar p=3.81e-06
+  pre-registered false abstention              main=  0/100  swapped=  1/100  | both=0 main-only=0 swapped-only=1 neither=99  | exact McNemar p=1
+  gold verse in the top 5 (hit@5)              main= 31/100  swapped= 68/100  | both=29 main-only=2 swapped-only=39 neither=30  | exact McNemar p=7.84e-10
+  gold verse at rank 1 (hit@1)                 main= 13/100  swapped= 43/100  | both=12 main-only=1 swapped-only=31 neither=56  | exact McNemar p=1.54e-08
+  answer contains the gold verse               main= 28/100  swapped= 65/100  | both=26 main-only=2 swapped-only=39 neither=33  | exact McNemar p=7.84e-10
+  answer is exactly the gold verse             main= 28/100  swapped= 64/100  | both=26 main-only=2 swapped-only=38 neither=34  | exact McNemar p=1.49e-09
+  retrieved top-5 identical (same refs, same order): 0/100; same refs as a set: 0/100
+    retrieval identical  rows=  0  decline flag differs between the arms in 0
+    retrieval changed    rows=100  decline flag differs between the arms in 19
+
+== quote_verse: decline (frozen phrases) x gold verse in the top 5, per run
+  rag-main     gold in top-5=True  rows= 31 declines=  0
+  rag-main     gold in top-5=False rows= 69 declines=  1
+  rag-swapped  gold in top-5=True  rows= 68 declines=  0
+  rag-swapped  gold in top-5=False rows= 32 declines= 20
+  rag-swapped quote declines (id:hit@5): quote-040:N, quote-043:N, quote-049:N, quote-073:N, quote-097:N, quote-127:N, quote-130:N, quote-139:N, quote-142:N, quote-154:N, quote-172:N, quote-199:N, quote-229:N, quote-238:N, quote-241:N, quote-250:N, quote-262:N, quote-274:N, quote-280:N, quote-286:N
+  rag-main    quote declines (id:hit@5): quote-040:N
+
+== rows not stopped by EOS (token cap)
+  rag-main     0/160 []
+  rag-swapped  0/160 []

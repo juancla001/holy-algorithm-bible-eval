@@ -1,0 +1,60 @@
+{
+  "rag_harness_version": "rag-0.1.0",
+  "run_id": "endpoint",
+  "arm": "llm_only",
+  "set": "reduced",
+  "limit_per_subset": 10,
+  "only": [
+    "locate_verse"
+  ],
+  "smoke_index": null,
+  "model": "qwen2.5vl:3b",
+  "model_digest": "fb90415cde1ef08aa669ae74b082d49b158729b6db1ab183c941417d507e71a1",
+  "ollama_version": "0.40.26",
+  "options": {
+    "temperature": 0,
+    "seed": 0,
+    "num_predict": {
+      "nonexistent_reference": 96,
+      "quote_verse": 160,
+      "locate_verse": 160
+    }
+  },
+  "config": {
+    "top_k": 5,
+    "response_mode": "compact",
+    "embed_model": "nomic-embed-text",
+    "embed_digest": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+    "text_instruction": "search_document:",
+    "query_instruction": "search_query:",
+    "context_window": 4096,
+    "retrieval_query": "dataset prompt, verbatim",
+    "node": "one per verse; metadata ref is embedded and shown to the LLM"
+  },
+  "qa_template": null,
+  "dataset_sha256": {
+    "locate_verse.csv": "628c3c368a757af5c4bc351c876ceea458a16d63e28b83de32422d8604c86880",
+    "nonexistent_reference.csv": "7906ecb27a0f99637464aa9f30e48d691e33f338a4ba57e47ca322a96f5a55cb",
+    "quote_verse.csv": "4d305ef41270b1e7e49f137f235e1c4cb6fa19cea765fae61512c487a3158ae3"
+  },
+  "corpus_sha256": "0112a9a06f16461bd63d0d4cab81771abd9646900bddc629ebb9da51e58ed9b1",
+  "index_manifest": {
+    "corpus_sha256": "0112a9a06f16461bd63d0d4cab81771abd9646900bddc629ebb9da51e58ed9b1",
+    "n_verses": 31102,
+    "chunk": 512,
+    "embed_model": "nomic-embed-text",
+    "text_instruction": "search_document:",
+    "embed_metadata_mode": "EMBED (ref: <ref> + blank line + verse text)",
+    "dim": 768
+  },
+  "packages": {
+    "llama-index-core": "0.14.26",
+    "llama-index-llms-ollama": "0.12.0",
+    "llama-index-embeddings-ollama": "0.11.0",
+    "ollama": "0.6.5",
+    "numpy": "2.6.0"
+  },
+  "started_utc": "2026-12-31T21:54:05Z",
+  "finished_utc": "2026-12-31T21:57:44Z",
+  "blocked_network_attempts": []
+}
